@@ -1,0 +1,28 @@
+# Generated — align stack/version with your DataOS environment before apply.
+version: v1
+name: wf-customer-360-nokpis-cadp-scanner
+type: workflow
+description: |
+  Scanner workflow for consumer-aligned CADP `customer-360-nokpis-cadp` (semantic lens + Iceberg sources).
+tags:
+  - Tier.Gold
+  - SemanticModelAgent
+workspace: public
+workflow:
+  dag:
+    - name: customer-360-nokpis-cadp-scanner
+      description: Scanner for customer-360-nokpis-cadp (Metis data product metadata).
+      title: Customer 360 Nokpis Cadp CADP scanner
+      spec:
+        stack: scanner:2.0
+        compute: runnable-default
+        runAsUser: metis
+        stackSpec:
+          type: data-product
+          sourceConfig:
+            config:
+              type: DataProductMetadata
+              markDeletedDataProducts: true
+              dataProductFilterPattern:
+                includes:
+                  - customer-360-nokpis-cadp

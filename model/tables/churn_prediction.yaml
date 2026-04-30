@@ -1,0 +1,195 @@
+tables:
+  - name: churn_prediction
+    title: Churn Prediction
+    sql: {{ load_sql('churn_prediction') }}
+    description: |
+      Table containing churn prediction metrics for customers.
+    public: true
+
+    dimensions:
+      - name: customer_id
+        description: |
+          Unique identifier for the customer.
+        type: number
+        column: customer_id
+        primary_key: true
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: is_churned
+        description: |
+          Indicates if the customer has churned.
+        type: number
+        column: is_churned
+        public: true
+      - name: age
+        description: |
+          Age of the customer.
+        type: number
+        column: age
+        public: true
+      - name: gender
+        description: |
+          Gender of the customer.
+        type: string
+        column: gender
+        public: true
+      - name: country_code
+        description: |
+          Country code of the customer.
+        type: string
+        column: country_code
+        public: true
+      - name: signup_channel
+        description: |
+          Channel through which the customer signed up.
+        type: string
+        column: signup_channel
+        public: true
+      - name: days_since_signup
+        description: |
+          Number of days since the customer signed up.
+        type: number
+        column: days_since_signup
+        public: true
+      - name: recency_days
+        description: |
+          Number of days since the customer's last purchase.
+        type: number
+        column: recency_days
+        public: true
+      - name: frequency_orders
+        description: |
+          Number of orders placed by the customer.
+        type: number
+        column: frequency_orders
+        public: true
+      - name: monetary_total
+        description: |
+          Total monetary value of orders placed by the customer.
+        type: number
+        column: monetary_total
+        public: true
+      - name: r_score
+        description: |
+          Recency score for the customer.
+        type: number
+        column: r_score
+        public: true
+      - name: f_score
+        description: |
+          Frequency score for the customer.
+        type: number
+        column: f_score
+        public: true
+      - name: m_score
+        description: |
+          Monetary score for the customer.
+        type: number
+        column: m_score
+        public: true
+      - name: rfm_segment
+        description: |
+          RFM segment classification for the customer.
+        type: string
+        column: rfm_segment
+        public: true
+      - name: loyalty_member
+        description: |
+          Indicates if the customer is a loyalty member.
+        type: number
+        column: loyalty_member
+        public: true
+      - name: loyalty_tier
+        description: |
+          Loyalty tier of the customer.
+        type: string
+        column: loyalty_tier
+        public: true
+      - name: loyalty_points
+        description: |
+          Loyalty points balance of the customer.
+        type: number
+        column: loyalty_points
+        public: true
+      - name: latest_nps_score
+        description: |
+          Latest NPS score given by the customer.
+        type: number
+        column: latest_nps_score
+        public: true
+      - name: nps_response_count
+        description: |
+          Count of NPS responses from the customer.
+        type: number
+        column: nps_response_count
+        public: true
+      - name: nps_trend
+        description: |
+          Trend of NPS scores over time.
+        type: string
+        column: nps_trend
+        public: true
+      - name: avg_nps_score
+        description: |
+          Average NPS score given by the customer.
+        type: number
+        column: avg_nps_score
+        public: true
+      - name: total_orders
+        description: |
+          Total number of orders placed by the customer.
+        type: number
+        column: total_orders
+        public: true
+      - name: avg_order_value
+        description: |
+          Average value of orders placed by the customer.
+        type: number
+        column: avg_order_value
+        public: true
+      - name: payment_failures
+        description: |
+          Count of payment failures for the customer.
+        type: number
+        column: payment_failures
+        public: true
+      - name: preferred_channel
+        description: |
+          Preferred channel for the customer.
+        type: string
+        column: preferred_channel
+        public: true
+      - name: days_since_last_order
+        description: |
+          Number of days since the customer's last order.
+        type: number
+        column: days_since_last_order
+        public: true
+      - name: order_frequency_30d
+        description: |
+          Order frequency for the last 30 days.
+        type: number
+        column: order_frequency_30d
+        public: true
+      - name: order_frequency_90d
+        description: |
+          Order frequency for the last 90 days.
+        type: number
+        column: order_frequency_90d
+        public: true
+
+    measures:
+      - name: row_count
+        description: |
+          Distinct rows at natural grain (count distinct on primary key column).
+        type: count_distinct
+        sql: "{TABLE.customer_id}"

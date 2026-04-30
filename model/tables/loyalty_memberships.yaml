@@ -1,0 +1,81 @@
+tables:
+  - name: loyalty_memberships
+    title: Loyalty Memberships
+    sql: {{ load_sql('loyalty_memberships') }}
+    description: |
+      Table containing loyalty membership details for customers.
+    public: true
+
+    dimensions:
+      - name: customer_id
+        description: |
+          Unique identifier for the customer.
+        type: number
+        column: customer_id
+        primary_key: true
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: program_code
+        description: |
+          Code of the loyalty program.
+        type: string
+        column: program_code
+        public: true
+      - name: tier
+        description: |
+          Tier of the loyalty membership.
+        type: string
+        column: tier
+        public: true
+      - name: points_balance
+        description: |
+          Points balance of the loyalty membership.
+        type: number
+        column: points_balance
+        public: true
+      - name: member_since
+        description: |
+          Timestamp of when the customer became a member.
+        type: time
+        column: member_since
+        public: true
+      - name: status
+        description: |
+          Status of the loyalty membership.
+        type: string
+        column: status
+        public: true
+      - name: valid_from
+        description: |
+          Start date of the loyalty membership validity.
+        type: time
+        column: valid_from
+        public: true
+      - name: valid_to
+        description: |
+          End date of the loyalty membership validity.
+        type: string
+        column: valid_to
+        public: true
+      - name: created_at
+        description: |
+          Timestamp of when the loyalty membership record was created.
+        type: time
+        column: created_at
+        public: true
+
+    measures:
+      - name: row_count
+        description: |
+          Distinct rows at natural grain (count distinct on primary key column).
+        type: count_distinct
+        sql: "{TABLE.customer_id}"

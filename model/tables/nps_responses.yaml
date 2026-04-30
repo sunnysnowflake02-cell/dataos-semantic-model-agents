@@ -1,0 +1,51 @@
+tables:
+  - name: nps_responses
+    title: NPS Responses
+    sql: {{ load_sql('nps_responses') }}
+    description: |
+      Table containing NPS responses from customers.
+    public: true
+
+    dimensions:
+      - name: customer_id
+        description: |
+          Unique identifier for the customer.
+        type: number
+        column: customer_id
+        primary_key: true
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: score
+        description: |
+          NPS score given by the customer.
+        type: number
+        column: score
+        public: true
+      - name: responded_at
+        description: |
+          Timestamp of when the customer responded to the NPS survey.
+        type: time
+        column: responded_at
+        public: true
+      - name: source_system
+        description: |
+          Source system from which the NPS response was collected.
+        type: string
+        column: source_system
+        public: true
+
+    measures:
+      - name: row_count
+        description: |
+          Distinct rows at natural grain (count distinct on primary key column).
+        type: count_distinct
+        sql: "{TABLE.customer_id}"

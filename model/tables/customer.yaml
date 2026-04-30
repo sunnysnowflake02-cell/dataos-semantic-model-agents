@@ -1,0 +1,161 @@
+tables:
+  - name: customer
+    title: Customer
+    sql: {{ load_sql('customer') }}
+    description: |
+      Table containing customer demographic information.
+    public: true
+
+    dimensions:
+      - name: customer_id
+        description: |
+          Unique identifier for the customer.
+        type: number
+        column: customer_id
+        primary_key: true
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: external_customer_ref
+        description: |
+          External reference for the customer.
+        type: string
+        column: external_customer_ref
+        public: true
+      - name: first_name
+        description: |
+          First name of the customer.
+        type: string
+        column: first_name
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: last_name
+        description: |
+          Last name of the customer.
+        type: string
+        column: last_name
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: email
+        description: |
+          Email address of the customer.
+        type: string
+        column: email
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: phone_e164
+        description: |
+          Phone number of the customer in E.164 format.
+        type: string
+        column: phone_e164
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: birth_date
+        description: |
+          Birth date of the customer.
+        type: string
+        column: birth_date
+        public: true
+        meta:
+          secure:
+            func: redact
+            user_groups:
+              includes:
+                - masking_redacted
+          policy:
+            name: pii_masking_default
+            classification: pii
+            source: llm
+      - name: gender
+        description: |
+          Gender of the customer.
+        type: string
+        column: gender
+        public: true
+      - name: country_code
+        description: |
+          Country code of the customer.
+        type: string
+        column: country_code
+        public: true
+      - name: signup_channel
+        description: |
+          Channel through which the customer signed up.
+        type: string
+        column: signup_channel
+        public: true
+      - name: signup_at
+        description: |
+          Timestamp of when the customer signed up.
+        type: string
+        column: signup_at
+        public: true
+      - name: is_active
+        description: |
+          Indicates if the customer is active.
+        type: boolean
+        column: is_active
+        public: true
+      - name: created_at
+        description: |
+          Timestamp of when the customer record was created.
+        type: string
+        column: created_at
+        public: true
+      - name: updated_at
+        description: |
+          Timestamp of when the customer record was last updated.
+        type: string
+        column: updated_at
+        public: true
+
+    measures:
+      - name: row_count
+        description: |
+          Distinct rows at natural grain (count distinct on primary key column).
+        type: count_distinct
+        sql: "{TABLE.customer_id}"

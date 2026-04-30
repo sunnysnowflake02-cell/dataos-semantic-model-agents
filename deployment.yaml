@@ -1,0 +1,73 @@
+name: customer-360-nokpis
+version: v1alpha
+type: lens
+tags:
+  - Tier.Generated
+  - SemanticModelAgent
+description: |
+  customer-360-nokpis
+  
+  This Customer 360 data product integrates customer demographics, purchase history, brand preferences, and channel engagement, segmented by enterprise and retail customers. PII fields are marked for governance policies to ensure masking for non-privileged users.
+  
+  **Join graph (approved tables):**
+  - `icebase.customer_360.customer`.`customer_id` → `icebase.customer_360.churn_prediction`.`customer_id` (one_to_one). Connecting customer details with churn prediction metrics.
+  - `icebase.customer_360.orders`.`customer_id` → `icebase.customer_360.order_line_item`.`order_id` (one_to_many). Join orders to order line items using customer_id to analyze detailed purchase behavior.
+  - `icebase.customer_360.orders`.`customer_id` → `icebase.customer_360.loyalty_memberships`.`customer_id` (one_to_one). Join orders to loyalty memberships to analyze the relationship between order history and loyalty program participation.
+  - `icebase.customer_360.orders`.`customer_id` → `icebase.customer_360.nps_responses`.`customer_id` (one_to_many). Join orders to NPS responses to correlate purchase behavior with customer satisfaction.
+  
+  This Lens integrates customer demographics, purchase history, brand preferences, and channel engagement, segmented by enterprise and retail customers. PII fields such as email, phone, and names are included with governance policies to ensure masking for non-privileged users.
+  
+  **Join graph (approved tables):**
+  - `icebase.customer_360.customer`.`customer_id` → `icebase.customer_360.churn_prediction`.`customer_id` (one_to_one). Connecting customer details with churn prediction metrics.
+  - `icebase.customer_360.orders`.`customer_id` → `icebase.customer_360.order_line_item`.`order_id` (one_to_many). Join orders to order line items using customer_id to analyze detailed purchase behavior.
+  - `icebase.customer_360.orders`.`customer_id` → `icebase.customer_360.loyalty_memberships`.`customer_id` (one_to_one). Join orders to loyalty memberships to analyze the relationship between order history and loyalty program participation.
+  - `icebase.customer_360.orders`.`customer_id` → `icebase.customer_360.nps_responses`.`customer_id` (one_to_many). Join orders to NPS responses to correlate purchase behavior with customer satisfaction.
+workspace: public
+lens:
+  compute: runnable-default
+  secrets: []
+  source:
+    type: minerva
+    name: minervac
+    catalog: icebase
+  repo:
+    url: https://github.com/sunnysnowflake02-cell/dataos-semantic-model-agents
+    lensBaseDir: model
+    syncFlags: []
+  api:
+    logLevel: info
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+  router:
+    logLevel: info
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+  worker:
+    logLevel: info
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+  metric:
+    logLevel: info
+    replicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 200m
+        memory: 512Mi

@@ -1,0 +1,71 @@
+tables:
+  - name: order_line_item
+    title: Order Line Item
+    sql: {{ load_sql('order_line_item') }}
+    description: |
+      Table containing details of each order line item.
+    public: true
+
+    dimensions:
+      - name: order_line_id
+        description: |
+          Unique identifier for the order line item.
+        type: number
+        column: order_line_id
+        primary_key: true
+        public: true
+      - name: order_id
+        description: |
+          Identifier for the associated order.
+        type: number
+        column: order_id
+        public: true
+      - name: sku
+        description: |
+          Stock Keeping Unit identifier for the product.
+        type: string
+        column: sku
+        public: true
+      - name: quantity
+        description: |
+          Quantity of the product ordered.
+        type: number
+        column: quantity
+        public: true
+      - name: unit_price
+        description: |
+          Price per unit of the product.
+        type: number
+        column: unit_price
+        public: true
+      - name: line_discount
+        description: |
+          Discount applied to the line item.
+        type: number
+        column: line_discount
+        public: true
+      - name: tax_amount
+        description: |
+          Tax amount applied to the line item.
+        type: number
+        column: tax_amount
+        public: true
+      - name: line_total
+        description: |
+          Total amount for the line item after discounts and taxes.
+        type: number
+        column: line_total
+        public: true
+      - name: currency
+        description: |
+          Currency of the transaction.
+        type: string
+        column: currency
+        public: true
+
+    measures:
+      - name: row_count
+        description: |
+          Distinct rows at natural grain (count distinct on primary key column).
+        type: count_distinct
+        sql: "{TABLE.order_line_id}"
